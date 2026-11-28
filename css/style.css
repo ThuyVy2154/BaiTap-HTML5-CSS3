@@ -621,8 +621,9 @@ footer {
   align-items: center;
   position: absolute;
   top: -80px;
-  left: 50%;
-  transform: translateX(-50%);
+  left: 0;
+  right: 0;
+  margin: 0 auto;
   width: 100%;
   max-width: 1170px;
 }
@@ -792,6 +793,31 @@ footer {
 }
 
 .back-to-top:hover {
-  background: var(--secondary-color);
   transform: translateY(-5px);
 }
+
+@property --so {
+  syntax: "<integer>";
+  initial-value: 0;
+  inherits: false;
+}
+
+.counter-item .number {
+  counter-reset: dem var(--so);
+}
+
+.counter-item .number::before {
+  content: counter(dem);
+}
+
+@keyframes chay18 { from { --so: 0; } to { --so: 18; } }
+@keyframes chay20 { from { --so: 0; } to { --so: 20; } }
+@keyframes chay30 { from { --so: 0; } to { --so: 30; } }
+@keyframes chay50 { from { --so: 0; } to { --so: 50; } }
+
+.so-18 { animation: chay18 2.5s ease-out forwards; }
+.so-20 { animation: chay20 2.5s ease-out forwards; }
+.so-30 { animation: chay30 2.5s ease-out forwards; }
+.so-50 { animation: chay50 2.5s ease-out forwards; }
+
+
